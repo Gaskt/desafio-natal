@@ -114,6 +114,12 @@ h1{font:800 clamp(32px,4.4vw,52px)/1.05 'Playfair Display','Noto Serif SC',Georg
 .mstats{display:flex;justify-content:center;gap:28px;color:var(--muted);margin:0 0 16px}
 .mstats b{color:var(--gold2);font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,14px);max-width:500px;margin:0 auto}
+.mgo{text-align:center;margin:0 0 16px;min-height:52px}
+.mgo[hidden]{display:none}
+.mgo p{margin:8px 0 0;color:var(--muted)}
+.mgo p b{font:800 40px/1 'Playfair Display','Noto Serif SC',serif;color:var(--gold)}
+.mgo .btn[hidden]{display:none}
+body.peek .guide{visibility:hidden}
 .mc{aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:800px;border-radius:14px}
 .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .mc.flip .in,.mc.ok .in{transform:rotateY(180deg)}
@@ -584,7 +590,7 @@ const C={
   poke:['离圣诞节还有 {d} 天！','你做得非常棒！','嘘……礼物可漂亮了，知道吗？','哎呀，好痒！','今天喝热巧克力了吗？']},
  stages:[
   {id:'memory',secret:'VOCÊ',type:'memory',short:'记忆',title:'圣诞记忆翻牌',say:['piscadinha','闺蜜小提示：记住每个挂饰出现的位置！'],
-   rule:'记住每个挂饰出现的位置！翻错 5 次就输了，要等 1 小时才能再来哦！',lockLose:'哎呀，翻错了 5 次……要等 1 小时才能再来！',lockMin:60,hint:'翻开卡片，找出八对相同的圣诞挂饰。翻错 5 次就输了，这一关会锁 1 小时。',win:'记忆力超群！树上的第一盏灯亮了。'},
+   rule:'点“开始”以后，所有卡片会亮 3 秒，快记住位置！只能看一次哦。翻错 5 次就输了，要等 1 小时才能再来！',lockLose:'哎呀，翻错了 5 次……要等 1 小时才能再来！',lockMin:60,hint:'翻开卡片，找出八对相同的圣诞挂饰。开始时所有卡片会亮 3 秒，只能看一次。翻错 5 次就输了，这一关会锁 1 小时。',win:'记忆力超群！树上的第一盏灯亮了。'},
   {id:'pombos',secret:'É',type:'eggs',short:'鸽子',title:'拯救 Lays 薯片！',say:['surpresa','救命！鸽子要吃我的 Lays 薯片！帮帮我好吗？'],
    rule:'救命！鸽子要吃我的 Lays 薯片！你只有一次机会，薯片被抢光的话，要等 1 小时才能再来哦！',lockLose:'鸽子把薯片全抢走了……要等 1 小时才能再来！',lockMin:60,
    hint:'鸽子们盯上了 Mini Penny 的 Lays 薯片。走动、跳跃、翻滚，把它们全部赶走。共 3 个等级，每级 30 秒，越来越难。你只有一次机会：薯片被抢光，这一关会锁 1 小时。',time:30,chips:6,
@@ -625,8 +631,8 @@ const C={
    ok:['没错！答对了！','非常好！','太厉害了！','完美！','真聪明！'],bad:'差一点！从写错的字母开始我帮你擦掉了，再试一次。',
    win:'所有图都答对了！树上又亮了一盏灯。'},
   {id:'voz',secret:'PRESENTE',type:'voice',short:'跟读',title:'跟我说！',say:['apaixonada','现在轮到他说话啦！仔细听，然后用你的声音一模一样地重复。'],
-   rule:'现在轮到他说话啦！仔细听，然后一模一样地重复。注意，说错一次，就要等 1 小时才能再来哦！',lockLose:'哎呀，说错了……要等 1 小时才能再来！',lockMin:60,
-   hint:'点“听他说”，他会说一句葡萄牙语。然后点麦克风，照样重复一遍：每个单词都要说对。如果你的设备不能用麦克风，也可以把句子写下来。一共 5 句。说错一次，这一关会锁 1 小时。',
+   rule:'现在轮到他说话啦！仔细听，然后一模一样地重复。注意，说错一次，就要等 1 小时才能再来哦！',lockLose:'哎呀，说错了……要等 1 小时。别担心，到时候从这一句继续！',keep:true,lockMin:60,
+   hint:'点“听他说”，他会说一句葡萄牙语。然后点麦克风，照样重复一遍：每个单词都要说对。如果你的设备不能用麦克风，也可以把句子写下来。一共 5 句。说错一次，这一关会锁 1 小时，之后从那一句继续。',
    audio:['voz/frase1.mp3','voz/frase2.mp3','voz/frase3.mp3','voz/frase4.mp3','voz/frase5.mp3'],
    phrases:['Você é uma pianista incrível!','Você é a rainha dos ovos!','Penny é a garota mais fofinha do mundo!','Eu espero que você seja muito feliz na sua vida.','Feliz Natal e Feliz Ano Novo!'],
    alias:{penny:['peni','pene','peny','penni','pennie','penne','pany','pani','pane','pen','benny','bene','beni','pen']},
@@ -928,7 +934,9 @@ const VOZ=[
  "哎呀，心用完了……要等 1 小时才能再来！",
  "哎呀，说错了……要等 1 小时才能再来！",
  "错了 3 次……要等 1 小时才能再来！",
- "这一关还锁着呢。等时间到了再来吧！"];
+ "这一关还锁着呢。等时间到了再来吧！",
+ "点“开始”以后，所有卡片会亮 3 秒，快记住位置！只能看一次哦。翻错 5 次就输了，要等 1 小时才能再来！",
+ "哎呀，说错了……要等 1 小时。别担心，到时候从这一句继续！"];
 const Vox=(()=>{const M={};VOZ.forEach((t,i)=>M[t]='voz/penny/'+String(i+1).padStart(3,'0')+'.mp3');
  let a=null,cur='',pend='',next='',cb=null,id=0;const got={};
  const mark=on=>document.body.classList.toggle('falando',on);
@@ -1102,15 +1110,16 @@ function newBody(){const o=$('#sbody'),b=o.cloneNode(false);o.replaceWith(b);ret
 /* perdeu: a fase fica trancada por lockMin minutos (continua contando com a página fechada).
    Fase que já foi vencida não tranca mais: dá para jogar de novo à vontade. */
 const LOCKED='这一关还锁着呢。等时间到了再来吧！',AGAIN='哎呀，命用完了！再来一次好吗？';
+const MEMK=KEY+'-memoria',VOZK=KEY+'-voz';
 const lockKey=st=>st.id==='quiz'?KEY+'-quizlock':KEY+'-lock-'+st.id;
-const won=st=>S.done.includes(st.id),entry=st=>won(st)||!st.rule?st.say:[st.say[0],st.rule];
+const won=st=>S.done.includes(st.id),playing=st=>{try{return st.id==='memory'&&!!localStorage.getItem(MEMK)}catch(e){return false}},entry=st=>won(st)||!st.rule||playing(st)?st.say:[st.say[0],st.rule];
 function lockLeft(st){try{return Math.max(0,(+localStorage.getItem(lockKey(st))||0)-Date.now())}catch(e){return 0}}
 function setLock(st,t){try{t?localStorage.setItem(lockKey(st),String(t)):localStorage.removeItem(lockKey(st))}catch(e){}}
 function lockStage(st,wait){if(won(st)||!st.lockMin)return false;setLock(st,Date.now()+st.lockMin*6e4);const b=$('#sbody');setTimeout(()=>{if(b.isConnected)lockView(cur,false)},wait);return true}
 function lockView(i,enter){const st=C.stages[i],body=newBody();document.body.classList.remove('gaming');
  const clock=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`},until=Date.now()+lockLeft(st);
  body.innerHTML=`<div class="qlock"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,90,104,.14)" stroke="rgba(255,90,104,.5)" stroke-width="2"/><path d="M22,28 v-6 a10,10 0 0 1 20,0 v6" stroke="#ffc2c8" stroke-width="4" fill="none"/><rect x="17" y="28" width="30" height="22" rx="5" fill="#ffc2c8"/><circle cx="32" cy="38" r="3.4" fill="#7a1824"/><rect x="30.5" y="39" width="3" height="6" rx="1.5" fill="#7a1824"/></svg>
-  <h3>这一关已锁定</h3><p>距离可以再次挑战还有</p><p class="qclock">${clock(until-Date.now())}</p><p class="qsmall">解锁后，这一关会从头开始。</p>${DEV?'<button class="linkbtn" data-a="unlock">Destravar agora (modo de teste)</button>':''}</div>`;
+  <h3>这一关已锁定</h3><p>距离可以再次挑战还有</p><p class="qclock">${clock(until-Date.now())}</p><p class="qsmall">${st.keep?'解锁后，从你停下的那一句继续。':'解锁后，这一关会从头开始。'}</p>${DEV?'<button class="linkbtn" data-a="unlock">Destravar agora (modo de teste)</button>':''}</div>`;
  const ce=body.querySelector('.qclock'),ub=body.querySelector('[data-a=unlock]'),open=()=>{clearInterval(tm);setLock(st,0);toast('解锁啦！这次慢慢来。');showStage(i)};if(ub)ub.onclick=open;
  const tm=setInterval(()=>{if(!body.isConnected){clearInterval(tm);return}const left=until-Date.now();if(left<=0)open();else ce.textContent=clock(left)},1000);
  enter?say('pensativa',LOCKED):say('triste',st.lockLose,'mudo');scrollTo({top:0,behavior:'auto'})}
@@ -1135,12 +1144,20 @@ function quiz(st,body,done){let q=0;
    else lose(b)})};
  draw()}
 
-function memory(st,body,done){const IC=['tree','star','bell','gift','cane','flake','ball','sock'],deck=shuffle([...IC,...IC]);const MAX=st.maxErr||5;let first=null,lock=false,moves=0,found=0,err=0;
- body.innerHTML=`<div class="mstats"><span>步数：<b id="mv">0</b></span><span>配对：<b id="pr">0</b> / 8</span><span>失误：<b id="er">0</b> / ${MAX}</span></div><div class="grid">${deck.map((ic,k)=>`<button class="mc" data-k="${k}" aria-label="卡片 ${k+1}"><span class="in"><span class="f bk"></span><span class="f face"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${ic}"/></svg></span></span></button>`).join('')}</div>`;
- body.querySelectorAll('.mc').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('flip')||c.classList.contains('ok'))return;c.classList.add('flip');tone(SND.flip);
-  if(!first){first=c;return}moves++;$('#mv').textContent=moves;const a=first;first=null;
-  if(deck[a.dataset.k]===deck[c.dataset.k]){a.classList.add('ok');c.classList.add('ok');found++;$('#pr').textContent=found;tone(SND.ok);if(found<IC.length)say(found%3===0?'animada':'feliz',pick(G.pair));if(found===IC.length)setTimeout(done,800)}
-  else{lock=true;err++;$('#er').textContent=err;
+function memory(st,body,done){const IC=['tree','star','bell','gift','cane','flake','ball','sock'],MAX=st.maxErr||5,free=won(st);
+ /* a partida fica salva: sair, voltar ou recarregar continua o mesmo jogo, sem ver as cartas de novo */
+ let sv=null;if(!free){try{sv=JSON.parse(localStorage.getItem(MEMK))}catch(e){}if(!sv||!Array.isArray(sv.deck)||sv.deck.length!==16)sv=null}
+ const deck=sv?sv.deck:shuffle([...IC,...IC]);let first=null,lock=!sv,moves=sv?sv.moves:0,found=sv?sv.ok.length/2:0,err=sv?sv.err:0;
+ body.innerHTML=`<div class="mstats"><span>步数：<b id="mv">${moves}</b></span><span>配对：<b id="pr">${found}</b> / 8</span><span>失误：<b id="er">${err}</b> / ${MAX}</span></div><div class="mgo"${sv?' hidden':''}><button class="btn red" data-a="mgo">开始</button><p>点一下，所有卡片会亮 3 秒</p></div><div class="grid">${deck.map((ic,k)=>`<button class="mc" data-k="${k}" aria-label="卡片 ${k+1}"><span class="in"><span class="f bk"></span><span class="f face"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${ic}"/></svg></span></span></button>`).join('')}</div>`;
+ const cs=[...body.querySelectorAll('.mc')],go=body.querySelector('.mgo');
+ const save=over=>{if(free)return;try{over?localStorage.removeItem(MEMK):localStorage.setItem(MEMK,JSON.stringify({deck,moves,err,ok:cs.filter(c=>c.classList.contains('ok')).map(c=>+c.dataset.k),first:first?+first.dataset.k:-1}))}catch(e){}};
+ if(sv){sv.ok.forEach(k=>cs[k].classList.add('flip','ok'));if(sv.first>=0){first=cs[sv.first];first.classList.add('flip')}if(found===IC.length){lock=true;setTimeout(()=>{if(body.isConnected){save(true);done()}},800)}}
+ go.querySelector('button').onclick=()=>{save();const p=go.querySelector('p');go.querySelector('button').hidden=true;document.body.classList.add('peek');body.querySelector('.grid').scrollIntoView({block:'center',behavior:'auto'});tone(SND.flip);cs.forEach(c=>c.classList.add('flip'));
+  let t=3;const show=()=>p.innerHTML=`<b>${t}</b>`;show();const end=()=>{clearInterval(iv);document.body.classList.remove('peek')},iv=setInterval(()=>{if(!body.isConnected){end();return}t--;if(t>0){show();tone(SND.flip);return}end();cs.forEach(c=>c.classList.remove('flip'));p.textContent='现在找出八对相同的卡片！';setTimeout(()=>{lock=false},450)},1100)};
+ cs.forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('flip')||c.classList.contains('ok'))return;c.classList.add('flip');tone(SND.flip);
+  if(!first){first=c;save();return}moves++;$('#mv').textContent=moves;const a=first;first=null;
+  if(deck[a.dataset.k]===deck[c.dataset.k]){a.classList.add('ok');c.classList.add('ok');found++;$('#pr').textContent=found;tone(SND.ok);save();if(found<IC.length)say(found%3===0?'animada':'feliz',pick(G.pair));if(found===IC.length)setTimeout(()=>{if(body.isConnected){save(true);done()}},800)}
+  else{lock=true;err++;$('#er').textContent=err;save(err>=MAX);
    if(err>=MAX){tone(SND.bad);if(lockStage(st,2200))say('triste',st.lockLose);else{say('ops',AGAIN);setTimeout(()=>{if(body.isConnected)showStage(cur)},2600)}return}
    if(err===MAX-1)say('surpresa','小心！只能再错一次了！');else if(err%2===0)say('pensativa',pick(G.miss));setTimeout(()=>{a.classList.remove('flip');c.classList.remove('flip');lock=false},850)}})}
 
@@ -2324,7 +2341,9 @@ function pics(st,body,done){const items=st.items||[],TOUCH=matchMedia('(pointer:
 /* ---------- jogo: repete comigo (voz) ---------- */
 function voice(st,body,done){const items=st.phrases||[],SR=window.SpeechRecognition||window.webkitSpeechRecognition,SS=window.speechSynthesis||null;
  const inClaude=!!(window.claude&&typeof window.claude.use==='function');
- let n=0,heard=false,listening=false,rec=null,dict=null,fails=0,shown=false,busy=false,okW=[],badW=[],voiceSel=null,mode=inClaude?'wait':(SR?'native':'type');
+ const free=won(st),mark=v=>{if(!free)try{v?localStorage.setItem(VOZK,String(v)):localStorage.removeItem(VOZK)}catch(e){}};
+ let n=0;if(!free)try{n=Math.min(items.length-1,Math.max(0,+localStorage.getItem(VOZK)||0))}catch(e){}
+ let heard=false,listening=false,rec=null,dict=null,fails=0,shown=false,busy=false,okW=[],badW=[],voiceSel=null,mode=inClaude?'wait':(SR?'native':'type');
  const IC={spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
  body.innerHTML=`<div class="voz"><div class="pdots">${items.map(()=>'<i></i>').join('')}</div>
@@ -2357,8 +2376,8 @@ function voice(st,body,done){const items=st.phrases||[],SR=window.SpeechRecognit
   okW=W.map((_,i)=>tok[i].every((_,k)=>best.m.has(idx.indexOf(i)+k)));badW=okW.map(o=>!o);
   const pass=best.m.size===T.length&&best.H.length-best.m.size<=1;
   if(pass){busy=true;okW=W.map(()=>true);badW=[];drawPh();face('comemorando');tone(SND.ok);const r=ph.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90);
-   say('comemorando',pick(st.ok||['太好了！']));setStat(n<items.length-1?'完美！来听下一句……':'完美！你全都重复对了！');mic.disabled=true;ob.disabled=true;
-   setTimeout(()=>{if(!alive())return;n++;if(n<items.length)setPhrase();else{stopAll();done()}},1700);return}
+   if(n<items.length-1)mark(n+1);say('comemorando',pick(st.ok||['太好了！']));setStat(n<items.length-1?'完美！来听下一句……':'完美！你全都重复对了！');mic.disabled=true;ob.disabled=true;
+   setTimeout(()=>{if(!alive())return;n++;if(n<items.length)setPhrase();else{stopAll();mark(0);done()}},1700);return}
   if(best.m.size===T.length)badW=W.map(()=>false);
   drawPh();fails++;tone(SND.bad);face('ops');
   if(lockStage(st,3600)){busy=true;mic.disabled=ob.disabled=true;form.hidden=true;say('triste',st.lockLose);setStat('说错了……这一关要锁 1 小时。');return}
@@ -2458,7 +2477,7 @@ $('#snd').onclick=()=>{S.sound=!S.sound;save();if(!S.sound)Vox.stop();sndUI();to
 $('#go').onclick=()=>{const held=Vox.waiting===G.intro&&S.sound;S.seen=true;save();$('#intro').hidden=true;tone(SND.win);burst(innerWidth/2,innerHeight*.4);
  if(held)say('animada',G.intro);Vox.on?Vox.then(()=>{if(cur<0&&$('#intro').hidden)guideMap()}):guideMap()};
 let armed=false,at;$('#reset').onclick=()=>{const b=$('#reset');if(!armed){armed=true;b.textContent='确定吗？再点一次将清除进度';clearTimeout(at);at=setTimeout(()=>{armed=false;b.textContent='重新开始挑战'},4000);return}
- armed=false;b.textContent='重新开始挑战';S={done:[],photo:null,cap:'',seen:false,sound:S.sound};save();showMap(false);$('#intro').hidden=false;say('animada',G.intro)};
+ armed=false;b.textContent='重新开始挑战';try{localStorage.removeItem(VOZK);if(DEV)localStorage.removeItem(MEMK)}catch(e){}S={done:[],photo:null,cap:'',seen:false,sound:S.sound};save();showMap(false);$('#intro').hidden=false;say('animada',G.intro)};
 addEventListener('hashchange',()=>{if(location.hash==='#galeria')gallery()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#win').hidden)$('#wnext').click()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{buildLights();sizeSnow();sizeCanvas(fx,fc)},150)});
